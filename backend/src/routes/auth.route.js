@@ -1,14 +1,11 @@
 import express from "express";
 const router = express.Router();
-import { signup,login,logout } from "../controller/auth.controller.js";
-
+import { signup,login,logout,updateProfile } from "../controller/auth.controller.js";
+import { protectRoute } from "../middleware/auth.middleware.js";
 // ✅ POST for signup
 router.post("/signup", signup);
-
-// ✅ GET is fine for simple tests
 router.post("/login", login);
-
-
 router.post("/logout", logout);
-
+router.put("/updte-profile", protectRoute, updateProfile);
+router.get("/check", protectRoute, (req,res)=> res.status(200).json(req.user))
 export default router;
