@@ -40,7 +40,7 @@ export const signup = async (req, res) => {
     await newUser.save();
     generateToken(newUser._id, res);
 
-    // ✅ send email BEFORE sending response
+    // send email BEFORE sending response
     try {
       await sendWelcomeEmail(newUser.email, newUser.fullName, ENV.CLIENT_URL);
     } catch (err) {
