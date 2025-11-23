@@ -1,6 +1,9 @@
 function LoginPage() {
   return (
-    <div>{login}</div>
+    <div>
+      <div className="text-blue-300"></div>
+      <p> LOGIN PAGE IS REALLY WORKING </p>
+    </div>
   )
 }
 

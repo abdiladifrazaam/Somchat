@@ -1,6 +1,6 @@
 function ChatPage() {
   return (
-    <div>ChatPage</div>
+    <div>THIS IS THE CHATPAGE</div>
   )
 }
 
