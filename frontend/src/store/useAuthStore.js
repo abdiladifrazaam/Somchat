@@ -1,57 +1,70 @@
-import {create} from 'zustand';
-import {axiosInstance} from  '../lib/axios.js';
+import { create } from "zustand";
+import { axiosInstance } from "../lib/axios";
 import toast from "react-hot-toast";
+import { io } from "socket.io-client";
 
+const BASE_URL = "http://localhost:5000";
 
+export const useAuthStore = create((set, get) => ({
+  authUser: null,
+  socket: null,
+  isCheckingAuth: true,
+  isLoggingIn: false,
+  onlineUsers: [],
 
+  checkAuth: async () => {
+    try {
+      const res = await axiosInstance.get("/auth/check");
+      set({ authUser: res.data });
+      get().connectSocket();
+    } catch {
+      set({ authUser: null });
+    } finally {
+      set({ isCheckingAuth: false });
+    }
+  },
 
-export const useAuthStore = create((set)=>({
-    authUser:null,
-    isCheckingAuth: true,
-    isSigningUp:false,
-    isLoggingIn:false,
-
-    checkAuth: async()=>{
-      try {
-        const res = await axiosInstance.get("/auth/check");
-        set({authUser:res.data});
-      } catch (error) {
-        console.log('error in authcheck:', error)
-        set({authUser: null})
-      }finally {
-        set({isCheckingAuth: false})
-      }
-    },
-    signup : async(data)=>{
-      set({isSigningUp: true})
-      try {
-        const res = await axiosInstance.post("/auth/signup", data); 
-        set({authUser:res.data});
-        toast.success("Account created successfully!")
-      } catch (error) {
-        toast.error(error.response?.data?.message || "Sign up failed. Please try again.")
-        
-      }finally{
-        set({isSigningUp: false})
-      }
-    },
-
-     login: async (data) => {
+  login: async (data) => {
     set({ isLoggingIn: true });
     try {
       const res = await axiosInstance.post("/auth/login", data);
       set({ authUser: res.data });
+      toast.success("Logged in!");
 
-      toast.success("Logged in successfully");
-
-      // get().connectSocket();
+      get().connectSocket();
     } catch (error) {
-      toast.error(error.response.data.message);
+      toast.error(error.response?.data?.message);
     } finally {
       set({ isLoggingIn: false });
     }
   },
 
+  logout: async () => {
+    await axiosInstance.post("/auth/logout");
+    get().disconnectSocket();
+    set({ authUser: null });
+  },
 
+  connectSocket: () => {
+    const { authUser, socket } = get();
+    if (!authUser) return;
+    if (socket) return;
 
+    const newSocket = io(BASE_URL, {
+      withCredentials: true,
+    });
+
+    newSocket.on("connect", () => console.log("🟢 Socket connected"));
+    newSocket.on("getOnlineUsers", (users) => {
+      set({ onlineUsers: users });
+    });
+
+    set({ socket: newSocket });
+  },
+
+  disconnectSocket: () => {
+    const { socket } = get();
+    if (socket) socket.disconnect();
+    set({ socket: null });
+  },
 }));

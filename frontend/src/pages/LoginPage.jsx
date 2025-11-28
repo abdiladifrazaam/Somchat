@@ -67,7 +67,7 @@ function LoginPage() {
                     {isLoggingIn ? (
                       <LoaderIcon className="w-full h-5 animate-spin text-center" />
                     ) : (
-                      "Sign In"
+                      "Log In"
                     )}
                   </button>
                 </form>
@@ -84,7 +84,7 @@ function LoginPage() {
             <div className="hidden md:w-1/2 md:flex items-center justify-center p-6 bg-gradient-to-bl from-slate-800/20 to-transparent">
               <div>
                 <img
-                  src="/login.png"
+                  src="/login.jpeg"
                   alt="People using mobile devices"
                   className="w-full h-auto object-contain"
                 />

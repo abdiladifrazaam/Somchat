@@ -11,7 +11,7 @@ function App() {
     const {checkAuth, isCheckingAuth,authUser} =useAuthStore();
     useEffect(()=>{
       checkAuth()
-    }, [checkAuth]);
+    }, []);
 
     console.log({authUser});
     if(isCheckingAuth){

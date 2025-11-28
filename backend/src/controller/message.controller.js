@@ -1,17 +1,19 @@
-import cloudinary from "../lib/cloudinary.js"
-import Message from "../models/Message.js"
-import User from "../models/User.js"
-export  const  getAllContacts = async (req,res)=>{
-try {
-    const loggedUserId = req.user._id;
-    const filteredUsers = await User.find({_id: {$ne:loggedUserId}}).select("-password")
+import cloudinary from "../lib/cloudinary.js";
+import { getReceiverSocketId, io } from "../lib/socket.js";
+import Message from "../models/Message.js";
+import User from "../models/User.js";
+
+export const getAllContacts = async (req, res) => {
+  try {
+    const loggedInUserId = req.user._id;
+    const filteredUsers = await User.find({ _id: { $ne: loggedInUserId } }).select("-password");
 
     res.status(200).json(filteredUsers);
-} catch (error) {
-    console.log("Error in getAllContacts", error);
-    res.status(500).json({message: "server error"})
-    }
-}
+  } catch (error) {
+    console.log("Error in getAllContacts:", error);
+    res.status(500).json({ message: "Server error" });
+  }
+};
 
 export const getMessageByUserId = async (req, res) => {
   try {
@@ -23,12 +25,12 @@ export const getMessageByUserId = async (req, res) => {
         { senderId: myId, receiverId: userToChatId },
         { senderId: userToChatId, receiverId: myId },
       ],
-    }).sort({ createdAt: 1 });
+    });
 
     res.status(200).json(messages);
   } catch (error) {
-    console.log("Error in getmessage controller :", error.message);
-    res.status(500).json({ message: "Internal server error" });
+    console.log("Error in getMessages controller: ", error.message);
+    res.status(500).json({ error: "Internal server error" });
   }
 };
 
@@ -65,10 +67,10 @@ export const sendMessage = async (req, res) => {
 
     await newMessage.save();
 
-    // const receiverSocketId = getReceiverSocketId(receiverId);
-    // if (receiverSocketId) {
-    //   io.to(receiverSocketId).emit("newMessage", newMessage);
-    // }
+    const receiverSocketId = getReceiverSocketId(receiverId);
+    if (receiverSocketId) {
+      io.to(receiverSocketId).emit("newMessage", newMessage);
+    }
 
     res.status(201).json(newMessage);
   } catch (error) {
@@ -104,4 +106,3 @@ export const getChatPartners = async (req, res) => {
     res.status(500).json({ error: "Internal server error" });
   }
 };
-
