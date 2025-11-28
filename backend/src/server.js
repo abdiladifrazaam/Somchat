@@ -6,10 +6,11 @@ import path from "path"
 import { connectDB } from "./lib/db.js";
 import cookieParser from "cookie-parser";
 import cors from "cors";
+import {server} from "./lib/socket.js"
+import { app } from "./lib/socket.js";
 
 
 
-const app = express();
 const __dirname = path.resolve();
 
 const PORT = ENV.PORT || 5000;
@@ -19,10 +20,8 @@ app.use(cors({
   credentials: true
 }));
 
-app.use(express.json());
+app.use(express.json({ limit: "500mb" })); // req.body
 app.use(cookieParser());
-
-
 
 // ✅ ROUTES
 app.use("/api/auth", authRoutes);
@@ -36,7 +35,7 @@ if (ENV.NODE_ENV === "production"){
     })
 }
 
-app.listen(PORT, () => {
+server.listen(PORT, () => {
     console.log('server running on port:' + PORT)
     connectDB();
 });

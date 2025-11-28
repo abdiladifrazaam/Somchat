@@ -10,11 +10,12 @@ export const generateToken = (userId, res) => {
     }
   );
 
-  res.cookie("jwt", token, {
-    maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days in ms
+res.cookie("jwt", token, {
     httpOnly: true,
-    sameSite: "strict",
-    secure: ENV.NODE_ENV === "production", // true in production
+    secure: false,        // IMPORTANT FOR LOCALHOST
+    sameSite: "lax",      // IMPORTANT FOR LOCALHOST
+    maxAge: 7 * 24 * 60 * 60 * 1000,
+    path: "/", 
   });
 
   return token;
