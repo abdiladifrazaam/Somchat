@@ -41,7 +41,7 @@ function LoginPage() {
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         className="input"
-                        placeholder="johndoe@gmail.com"
+                        placeholder="abdi@gmail.com"
                       />
                     </div>
                   </div>
@@ -81,11 +81,11 @@ function LoginPage() {
             </div>
 
             {/* FORM ILLUSTRATION - RIGHT SIDE */}
-            <div className="hidden md:w-1/2 md:flex items-center justify-center p-6 bg-gradient-to-bl from-slate-800/20 to-transparent">
+            <div className="hidden md:w-1/2 md:flex items-center justify-center  bg-gradient-to-bl from-slate-800/20 to-transparent">
               <div>
                 <img
-                  src="/login.jpeg"
-                  alt="People using mobile devices"
+                  src="/login.png"
+                  alt="a lady mobile devices"
                   className="w-full h-auto object-contain"
                 />
                 <div className="mt-6 text-center">
@@ -94,7 +94,7 @@ function LoginPage() {
                   <div className="mt-4 flex justify-center gap-4">
                     <span className="auth-badge">Free</span>
                     <span className="auth-badge">Easy Setup</span>
-                    <span className="ath-badge">Private</span>
+                    <span className="auth-badge">Private</span>
                   </div>
                 </div>
               </div>  
