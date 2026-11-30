@@ -10,7 +10,7 @@ Somchat is a modern, full-stack real-time chat application designed to provide s
 * 💬 Real-time Messaging
 * 🟢 Online/Offline Status (optional if implemented)
 * ✍️ Typing Indicators (optional)
-* 📦 Message Storage with Database
+* 📦 Message Storage with Database 
 * 🎨 Responsive and Clean UI
 * 🔗 RESTful API Integration
 
